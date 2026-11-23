@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map investigation · bpf-map-monitor</title>
+<!--MAPS_CSS-->
+</head>
+<body>
+<header class="appbar">
+  <div class="bar-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>bpf-map-monitor</div>
+    <div class="actions">
+      <button id="open-files" type="button">Open files</button>
+      <input id="add-files" type="file" multiple accept=".json,application/json" hidden>
+      <button id="save-workspace" type="button" class="primary">Save workspace</button>
+    </div>
+  </div>
+</header>
+<main>
+  <header class="page-heading"><h1>Map investigation</h1><p id="workspace-summary"></p></header>
+  <p id="message" role="status" hidden></p>
+  <section id="empty" class="empty-page" hidden>
+    <h2>Open a map observation</h2>
+    <p>Choose a JSON file saved by <code>bpf-map-monitor maps capture</code>. You can add another observation to compare the two.</p>
+    <button id="open-empty" type="button" class="primary">Choose files</button>
+  </section>
+  <div id="workspace" hidden>
+    <div class="window-bar" aria-label="Observation windows">
+      <div class="window-field"><label for="window-before"><span class="window-dot"></span>First observation</label><select id="window-before"></select></div>
+      <div class="window-field"><label for="window-after"><span class="window-dot second"></span>Second observation</label><select id="window-after"></select></div>
+    </div>
+    <nav class="jump-links" aria-label="Investigation sections"><a href="#inventory-title">Objects</a><a href="#binding-title">Bindings</a><a href="#source-title">Evidence</a></nav>
+    <div class="investigation-grid" id="investigation-grid">
+      <aside class="inventory" aria-labelledby="inventory-title">
+        <div class="panel-heading"><h2 id="inventory-title">Map inventory</h2></div>
+        <div class="source-switch" id="inventory-scope" hidden>
+          <label for="list-window">Browse objects from</label>
+          <select id="list-window"><option value="before">First observation</option><option value="after">Second observation</option></select>
+        </div>
+        <div class="segment" aria-label="Object type">
+          <button id="list-maps" type="button" aria-pressed="true">Maps</button>
+          <button id="list-programs" type="button" aria-pressed="false">Programs</button>
+        </div>
+        <label for="map-search" class="sr-only">Search objects by name, ID, attachment or role</label>
+        <input type="search" id="map-search" placeholder="Search by name or ID" autocomplete="off" spellcheck="false">
+        <p id="list-status" class="muted" role="status"></p>
+        <div id="object-list" class="object-list"></div>
+        <button id="more-objects" type="button" class="more" hidden>Show more</button>
+      </aside>
+      <div class="detail">
+        <section id="finding-panel" aria-labelledby="finding">
+          <p id="state-tag" class="state-tag"></p>
+          <h2 id="finding" tabindex="-1"></h2>
+          <p id="relation-detail" class="relation-detail"></p>
+          <p id="next-action"></p>
+        </section>
+        <section class="binding-section" aria-labelledby="binding-title">
+          <div class="panel-heading binding-heading"><h2 id="binding-title">Map and program bindings</h2><button id="attach-native" type="button">Attach native output</button></div>
+          <div id="bindings"></div>
+        </section>
+        <section class="sources-section" id="sources" aria-labelledby="source-title">
+          <div class="panel-heading"><h2 id="source-title">Original evidence</h2></div>
+          <div id="source-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<!--MAPS_DATA-->
+<!--MAPS_FILES-->
+<!--MAPS_APP-->
+</body>
+</html>

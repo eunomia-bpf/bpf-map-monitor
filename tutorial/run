@@ -1,0 +1,17 @@
+#!/bin/sh
+# Start the independent workload. The learner runs the monitor separately.
+set -eu
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+case "${1:-}" in
+    -h|--help) echo 'Usage: tutorial/run'; echo 'Commands at the workload prompt: set VALUE, temporary, quit.'; exit 0 ;;
+esac
+[ "$#" -eq 0 ] || { echo 'Usage: tutorial/run' >&2; exit 2; }
+if [ -x "$dir/bin/map-lesson" ]; then
+    exec "$dir/bin/map-lesson" "$dir/bin/filter.o"
+fi
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+"$dir/demo/build" "$work"
+"$work/map-lesson" "$work/filter.o"

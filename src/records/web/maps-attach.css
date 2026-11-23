@@ -1,0 +1,8 @@
+.native-dialog { width: min(32rem,calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; border: 1px solid var(--line); color: var(--ink); background: var(--paper); border-radius: 12px; padding: 1.25rem; }
+.native-dialog::backdrop { background: #182e3480; }
+.native-dialog form { display: grid; gap: .7rem; }
+.native-dialog label { display: grid; gap: .2rem; min-width: 0; font-size: .85rem; font-weight: 600; }
+.native-dialog input { width:100%; min-width:0; }
+.native-dialog p { font-size:.85rem; color: var(--dim); }
+.native-dialog [role="alert"] { color:#91460a; }
+.native-actions { display: flex; justify-content: flex-end; gap:.5rem; }

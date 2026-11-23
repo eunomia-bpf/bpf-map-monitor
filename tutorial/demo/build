@@ -1,0 +1,16 @@
+#!/bin/sh
+# Compile the tutorial's socket filter and userspace producer on the build host.
+set -eu
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+out=${1:?usage: tutorial/demo/build OUTPUT_DIRECTORY}
+mkdir -p "$out"
+cc=${CC:-cc}
+clang=${BPF_CLANG:-clang}
+case "$("$cc" -dM -E - </dev/null | awk '$2=="__BYTE_ORDER__" {print $3}')" in
+    __ORDER_BIG_ENDIAN__) target=bpfeb ;;
+    __ORDER_LITTLE_ENDIAN__) target=bpfel ;;
+    *) echo 'Cannot determine the target byte order.' >&2; exit 1 ;;
+esac
+"$clang" -O2 -g -target "$target" -isystem "/usr/include/$("$cc" -print-multiarch)" \
+    -c "$dir/filter.bpf.c" -o "$out/filter.o"
+"$cc" -O2 -Wall -Wextra "$dir/app.c" -Wl,-Bstatic -lbpf -Wl,-Bdynamic -lelf -lz -o "$out/map-lesson"

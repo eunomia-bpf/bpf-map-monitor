@@ -1,0 +1,55 @@
+{
+  "boot_id": "00000000-0000-4000-8000-000000000006",
+  "coverage": {
+    "fdinfo_reads": 1,
+    "fds_checked": 7,
+    "fds_denied": 0,
+    "fds_seen": 7,
+    "fds_unreadable": 0,
+    "fds_vanished": 0,
+    "processes_denied": 0,
+    "processes_scanned": 1,
+    "processes_seen": 1,
+    "processes_unreadable": 0,
+    "processes_vanished": 0,
+    "stop_reason": "finished"
+  },
+  "elapsed_ns": 693588,
+  "fdinfo_o_path": 2097152,
+  "finished_at": "2026-11-21T20:04:41.967141Z",
+  "holders": [
+    {
+      "comm": "funccount-bpfcc",
+      "fd_flags": {
+        "4": 524290
+      },
+      "fds": [
+        4
+      ],
+      "map_id": 838,
+      "pid": 5651,
+      "process_pid_namespace": "pid:[4026531836]",
+      "start_ticks": 17131
+    }
+  ],
+  "machine_id": "11111111111141118111000000000006",
+  "mount_namespace": "mnt:[4026531841]",
+  "node": "example-linux",
+  "observer_pid_namespace": "pid:[4026531836]",
+  "pid_namespace": "pid:[4026531836]",
+  "process": {
+    "comm": "funccount-bpfcc",
+    "pid": 5651,
+    "process_pid_namespace": "pid:[4026531836]",
+    "start_ticks": 17131
+  },
+  "procfs_hidepid": "0",
+  "schema": "bpf-map-monitor/map-holders/v1",
+  "scope": {
+    "map_id": null,
+    "pid": 5651
+  },
+  "source": "Linux procfs process-leader fd and fdinfo",
+  "started_at": "2026-11-21T20:04:41.966882Z",
+  "status": "ok"
+}

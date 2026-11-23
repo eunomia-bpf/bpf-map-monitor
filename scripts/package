@@ -1,0 +1,50 @@
+#!/bin/sh
+# Assemble the installable artifact from the release executable and its guides.
+set -eu
+binary=${1:?usage: scripts/package EXECUTABLE OUTPUT_DIRECTORY}
+out=${2:?missing output directory}
+case "$(uname -s)" in Linux) ;; *) echo 'Package the executable on Linux.' >&2; exit 1 ;; esac
+version_line=$("$binary" --version)
+case "$version_line" in
+    "bpf-map-monitor "*) version=${version_line#bpf-map-monitor } ;;
+    *) echo 'Expected bpf-map-monitor --version output.' >&2; exit 1 ;;
+esac
+case "$version" in
+    ''|[!0-9]*|*[!0-9a-zA-Z.+-]*) echo 'Invalid package version.' >&2; exit 1 ;;
+esac
+name=bpf-map-monitor-"$version"-linux-$(uname -m)
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+root="$tmp/$name"
+mkdir -p "$root/bin" "$root/docs/assets" "$root/LICENSES" "$root/tutorial/demo" "$out"
+install -m 755 "$binary" "$root/bin/bpf-map-monitor"
+cp README.md README.zh-CN.md CONTRIBUTING.md CONTRIBUTING.zh-CN.md LICENSE "$root/"
+cp LICENSES/GPL-2.0-only.txt "$root/LICENSES/"
+cp docs/manual.md docs/manual.zh-CN.md "$root/docs/"
+cp docs/assets/activity.jsonl docs/assets/inventory.json docs/assets/live-inventory.png \
+    docs/assets/inventory-compact.png "$root/docs/assets/"
+for lesson in 01-find-map 02-watch-value 03-trace-update 04-short-lived-map; do
+    cp "tutorial/$lesson.md" "tutorial/$lesson.zh-CN.md" "$root/tutorial/"
+done
+cp tutorial/run "$root/tutorial/"
+cp tutorial/demo/app.c tutorial/demo/filter.bpf.c tutorial/demo/build "$root/tutorial/demo/"
+./tutorial/demo/build "$root/tutorial/bin"
+# Preserve the notice texts of dependencies distributed in the binary archive.
+vendor=${CARGO_VENDOR_DIR:-"$tmp/vendor"}
+if [ -z "${CARGO_VENDOR_DIR:-}" ]; then
+    "${CARGO:-cargo}" vendor --locked "$vendor" >/dev/null
+fi
+licenses="$root/LICENSES/dependencies"
+mkdir -p "$licenses"
+for dep in "$vendor/"*; do
+    d="$licenses/$(basename "$dep")"
+    for notice in "$dep"/LICENSE* "$dep"/COPYING* "$dep"/NOTICE*; do
+        [ -f "$notice" ] || continue
+        mkdir -p "$d"
+        cp "$notice" "$d/"
+    done
+done
+mkdir -p "$licenses/libbpf-sys"
+cp "$vendor/libbpf-sys/libbpf/LICENSE.BSD-2-Clause" "$licenses/libbpf-sys/libbpf-BSD-2-Clause"
+tar --sort=name --mtime="@${SOURCE_DATE_EPOCH:-0}" --owner=0 --group=0 --numeric-owner -C "$tmp" -czf "$out/$name.tar.gz" "$name"
+(cd "$out" && sha256sum "$name.tar.gz" >"$name.tar.gz.sha256")

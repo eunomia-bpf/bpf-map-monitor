@@ -1,0 +1,4 @@
+{"record":"map","map":{"id":779,"name":"mt_trend_cli","type":"hash","key_bytes":4,"value_bytes":4,"max_entries":32,"node":"example-linux","boot_id":"00000000-0000-4000-8000-000000000005"},"source":"kernel element count","unit":"entries","setup_ns":46549181,"requested_samples":3,"interval_seconds":0.1}
+{"record":"sample","sequence":1,"started_at":"2026-11-19T16:45:33.405011+00:00","offset_ns":57132,"missed_intervals":0,"state":"observed","entries":3,"finished_at":"2026-11-19T16:45:33.405105+00:00","read_ns":106793}
+{"record":"sample","sequence":2,"started_at":"2026-11-19T16:45:33.505112+00:00","offset_ns":100151057,"missed_intervals":0,"state":"observed","entries":5,"finished_at":"2026-11-19T16:45:33.505386+00:00","read_ns":300084}
+{"record":"sample","sequence":3,"started_at":"2026-11-19T16:45:33.605098+00:00","offset_ns":200143134,"missed_intervals":0,"state":"observed","entries":1,"finished_at":"2026-11-19T16:45:33.605314+00:00","read_ns":235799}

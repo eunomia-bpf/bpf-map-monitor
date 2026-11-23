@@ -1,0 +1,8 @@
+{
+  "schema": "bpf-map-monitor/related-evidence/v1",
+  "observation_id": "26ac1e835f51b7d8dafe45c49780327310d8137ddf270a01141e3cc8a685145f",
+  "label": "Service request and reader counts",
+  "source": "synthetic example / independent workload",
+  "clock": "2026-01-01T08:01:09Z through 08:01:19Z (after the inventory read)",
+  "text": "{\"requests_sent\":4,\"requests_handled\":4,\"service_packets_before\":10,\"service_packets_after\":34,\"reader_packets_before\":10,\"reader_packets_after\":10}\n"
+}

@@ -1,0 +1,25 @@
+[package]
+name = "bpf-map-monitor"
+version = "0.1.0-rc.7-dev"
+edition = "2021"
+rust-version = "1.85"
+description = "Inspect, measure and trace Linux BPF maps from a terminal"
+license = "MIT AND GPL-2.0-only"
+repository = "https://github.com/eunomia-bpf/bpf-map-monitor"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+chrono = "0.4"
+clap = { version = "4.5", features = ["string"] }
+crossterm = "0.29"
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+sha2 = "0.10"
+signal-hook = "0.3"
+tempfile = "3"
+unicode-width = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libbpf-sys = "1"

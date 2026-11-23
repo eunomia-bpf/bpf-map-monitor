@@ -1,0 +1,16 @@
+{
+  "schema": "bpf-map-monitor/program-context/v1",
+  "observation_id": "a7c09ba966cd36031961770625a883138c3fcae0036e9c0465f6e4f486e88321",
+  "source": "synthetic example / before cgroup read",
+  "clock": "2026-01-01T07:59:50Z (separate teaching observation)",
+  "argv": [
+    "bpftool",
+    "-j",
+    "cgroup",
+    "show",
+    "/sys/fs/cgroup/example.service"
+  ],
+  "exit_code": 0,
+  "stdout": "[{\"id\":61,\"name\":\"send\",\"attach_type\":\"cgroup_inet_egress\"},{\"id\":62,\"name\":\"account\",\"attach_type\":\"cgroup_inet_ingress\"}]\n",
+  "stderr": ""
+}

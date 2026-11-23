@@ -1,0 +1,30 @@
+{
+  "map": {
+    "id": 806,
+    "name": "mt_pkg_slots",
+    "type": "array",
+    "key_bytes": 4,
+    "value_bytes": 8,
+    "max_entries": 32,
+    "node": "example-linux",
+    "boot_id": "00000000-0000-4000-8000-000000000007"
+  },
+  "key_hex": "04000000",
+  "samples": [
+    {
+      "started_at": "2026-11-19T16:31:39.938669+00:00",
+      "offset_ns": 44385,
+      "finished_at": "2026-11-19T16:31:39.938685+00:00",
+      "state": "present",
+      "value_hex": "2a00000000000000"
+    },
+    {
+      "started_at": "2026-11-19T16:31:40.438857+00:00",
+      "offset_ns": 500251964,
+      "finished_at": "2026-11-19T16:31:40.438913+00:00",
+      "state": "present",
+      "value_hex": "7b00000000000000"
+    }
+  ],
+  "comparison": "different bytes"
+}

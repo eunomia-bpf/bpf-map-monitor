@@ -1,0 +1,86 @@
+{
+  "inventory": {
+    "key": "inventory",
+    "title": "System inventory",
+    "unit": "visible map instances",
+    "observes": [
+      "Map metadata and reported program references at each sample."
+    ],
+    "misses": [
+      "Maps between samples, hidden objects and all individual writes."
+    ],
+    "delivery": "Each sample records its collection scope and errors."
+  },
+  "key-samples": {
+    "key": "key-samples",
+    "title": "Key or slot reads",
+    "unit": "values at read time",
+    "observes": [
+      "The value, per-CPU values, or inner object ID returned by a point read."
+    ],
+    "misses": [
+      "Same-value writes, intermediate updates and the writer."
+    ],
+    "delivery": "Reads have timestamps. The number of intervening writes is unknown."
+  },
+  "occupancy": {
+    "key": "occupancy",
+    "title": "Hash occupancy",
+    "unit": "entries at sample time",
+    "observes": [
+      "Hash membership at each completed measurement."
+    ],
+    "misses": [
+      "Replacements, insertions and removals between samples, and their writers."
+    ],
+    "delivery": "Timed samples report missed intervals and failed reads separately."
+  },
+  "lifecycle": {
+    "key": "lifecycle",
+    "title": "Node lifecycle",
+    "unit": "map lifetime events",
+    "observes": [
+      "Successful userspace creation and deferred final release of observed maps."
+    ],
+    "misses": [
+      "Entry writes, already-existing maps and other creation paths."
+    ],
+    "delivery": "The closing record separates output loss, tracking gaps and the event limit."
+  },
+  "userspace": {
+    "key": "userspace",
+    "title": "Userspace bpf() requests",
+    "unit": "syscall requests",
+    "observes": [
+      "Selected-map requests reaching a recorded hook, with their syscall result."
+    ],
+    "misses": [
+      "BPF helpers, value-pointer writes, mmap stores, kernel maintenance and early rejections."
+    ],
+    "delivery": "Event mode retains bounded detail. Count mode records outcomes without individual rows."
+  },
+  "hash-endpoints": {
+    "key": "hash-endpoints",
+    "title": "Hash backend counts",
+    "unit": "function returns by endpoint",
+    "observes": [
+      "Lookups, updates and deletes reaching the measured ordinary hash functions."
+    ],
+    "misses": [
+      "Direct pointer or mmap writes, other functions and the caller identity."
+    ],
+    "delivery": "Counters by endpoint. Nested lookup functions can both count one request."
+  },
+  "slot-publications": {
+    "key": "slot-publications",
+    "title": "Slot publications",
+    "unit": "completed slot operations",
+    "observes": [
+      "Updates and removals at the selected outer array slot, including same-object replacements."
+    ],
+    "misses": [
+      "Writes inside inner maps, other slots and paths outside the checked kernel functions."
+    ],
+    "delivery": "Bounded events record old and new object IDs where established. Unresolved IDs remain unknown."
+  }
+}
