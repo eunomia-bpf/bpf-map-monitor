@@ -15,12 +15,12 @@
 
 ## 安装
 
-在 Linux x86-64 上安装原仓库发布的 rc.6 预编译包。
+安装 Linux x86-64 预编译包。
 
 ```sh
-version=0.1.0-rc.6
+version=0.1.0
 pkg="bpf-map-monitor-$version-linux-x86_64"
-url="https://github.com/zhengjieji/bpf-map-monitor/releases/download/v$version"
+url="https://github.com/eunomia-bpf/bpf-map-monitor/releases/download/v$version"
 
 curl -fsSLO "$url/$pkg.tar.gz" &&
   curl -fsSLO "$url/$pkg.tar.gz.sha256" &&

@@ -20,7 +20,7 @@ sudo apt update && sudo apt install ca-certificates curl libelf1 zlib1g
 sudo apt update && sudo apt install ca-certificates curl libelf1t64 zlib1g
 ```
 
-接下来即可[下载并安装预编译包](README.zh-CN.md#安装)。要使用 README 截图中的界面，请按下一节从当前源码构建。
+接下来即可[下载并安装预编译包](README.zh-CN.md#安装)。
 
 ## 从源码构建
 

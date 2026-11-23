@@ -15,12 +15,12 @@ Start with the maps visible on your host. Select one to see which programs refer
 
 ## Installation
 
-Install the Linux x86-64 binary from the original repository’s rc.6 release.
+Install the Linux x86-64 binary.
 
 ```sh
-version=0.1.0-rc.6
+version=0.1.0
 pkg="bpf-map-monitor-$version-linux-x86_64"
-url="https://github.com/zhengjieji/bpf-map-monitor/releases/download/v$version"
+url="https://github.com/eunomia-bpf/bpf-map-monitor/releases/download/v$version"
 
 curl -fsSLO "$url/$pkg.tar.gz" &&
   curl -fsSLO "$url/$pkg.tar.gz.sha256" &&

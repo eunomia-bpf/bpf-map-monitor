@@ -20,7 +20,7 @@ sudo apt update && sudo apt install ca-certificates curl libelf1 zlib1g
 sudo apt update && sudo apt install ca-certificates curl libelf1t64 zlib1g
 ```
 
-Then [download and install the release](README.md#installation). For the interface shown in the README screenshot, build the current source below.
+Then [download and install the release](README.md#installation).
 
 ## Build from source
 
